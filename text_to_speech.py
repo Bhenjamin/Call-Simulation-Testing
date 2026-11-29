@@ -8,9 +8,6 @@ from qwen_tts import Qwen3TTSModel
 # REF_AUDIO = "./voice_references/New_Zealand_Accent_Slang_onevoice.wav"
 REF_AUDIO = "./voice_references/"
 
-# Text that matches what the audio says - must be word for word
-# REF_TEXT = "I think we talk alright eh, I think their slow, ehahahaha, rather than we talk to fast, I think they think to slow"
-REF_TEXT = "Hello my name is Benjamin this is a test for voice cloning, hopefully it can pick up on my New Zealand accent"
 
 # Location of generated audio wave file 
 OUTPUT_FILE = "./caller_audio_output/output_voice_clone.wav"
@@ -44,9 +41,15 @@ class SpeechOutput:
             case 4:
                 self.voice_option = "hannah"
 
-        print(self.voice_option)
+        print("Chosen Voice: "+self.voice_option)
 
         # Preloads all the voices different emotional tones
+        # ref_audio = audio file location to be used for cloning must be a .wav
+        # ref_text = text that matches what the audio says - must be word for word
+        # x_vector_only_mode = 
+        # False = Uses the reference text and audio for additional speech conditioning
+        # True = Uses only the speaker's voice embedding and ignores the reference text
+
         self.angry_voice = self.model.create_voice_clone_prompt(
             ref_audio=self.voice_data[self.voice_option+"_angry"]["filepath"],
             ref_text=self.voice_data[self.voice_option+"_angry"]["voice_line"],
@@ -74,19 +77,25 @@ class SpeechOutput:
     def generate_audio(self, voice_line: str, voice_emotion: str):
         # TODO: Improve the voice - Temp voice cloning video - will aim to improve in future
 
+        # Use the appropriate voice for the emotion needed
         current_voice = ""
         match voice_emotion:
             case "a":
                 current_voice = self.angry_voice
+                print("Voice Emotion: angry")
             case "h":
                 current_voice = self.happy_voice
+                print("Voice Emotion: happy")
             case "n":
                 current_voice = self.neutral_voice
+                print("Voice Emotion: neutral")
             case "s":
                 current_voice = self.sad_voice
+                print("Voice Emotion: sad")
 
         if(current_voice == ""):
             raise ValueError("Voice was not selected, when trying to generate audio")
+
 
         wavs, sr = self.model.generate_voice_clone(
             # What the AI will be saying

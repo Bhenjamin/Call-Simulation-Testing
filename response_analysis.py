@@ -1,4 +1,5 @@
 import time
+import re
 from ollama import chat
 from ollama import ChatResponse
 
@@ -27,7 +28,7 @@ class ResponseAnalysis:
             "emotion": emotion
         }
 
-    def generate_response(self, user_input)->str:
+    def generate_response(self, user_input)->list[str]:
 
         # Conversation context - Add the users' response to conversation history
         self.history.append({"role": "user", "content": user_input})
@@ -42,11 +43,13 @@ class ResponseAnalysis:
 
         ai_response = response.message.content or ""
 
-        print("LOOKS HERE!!!!!!!!!!!!!!!!!\n"+ai_response)
-
+        if(ai_response == ""):
+           raise ValueError("AI generated no response") 
+        
+        # Splits into a list of emotion and text
+        split_list = re.split("[()]", ai_response)[1:]
+        
         # Update the conversation history
-        self.history.append({"role": "assistant", "content": ai_response})
-        self.history.append(self.createResponse("assistant", ai_response, "n"))
+        self.history.append(self.createResponse("assistant", split_list[1], split_list[0]))
 
-        print(f"AI Caller: {ai_response}")
-        return ai_response
+        return split_list

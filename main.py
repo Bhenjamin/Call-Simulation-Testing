@@ -64,7 +64,8 @@ def main():
 
         # Generate and output the caller's reponse as audio 
         start_time = time.time()
-        speech_model.generate_audio(ai_response, "n")
+        # Passes through reponse (1) and emotion (0)
+        speech_model.generate_audio(ai_response[1], ai_response[0])
         end_time = time.time()
         print(f"Audio Generation Time: {end_time - start_time}")
 
