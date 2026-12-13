@@ -44,8 +44,10 @@ class SpeechOutput:
         print("Chosen Voice: "+self.voice_option)
 
         # Preloads all the voices different emotional tones
+
         # ref_audio = audio file location to be used for cloning must be a .wav
         # ref_text = text that matches what the audio says - must be word for word
+
         # x_vector_only_mode = 
         # False = Uses the reference text and audio for additional speech conditioning
         # True = Uses only the speaker's voice embedding and ignores the reference text
@@ -75,10 +77,10 @@ class SpeechOutput:
         )
 
     def generate_audio(self, voice_line: str, voice_emotion: str):
-        # TODO: Improve the voice - Temp voice cloning video - will aim to improve in future
-
-        # Use the appropriate voice for the emotion needed
+        # Uses the appropriate voice for the emotion needed
         current_voice = ""
+        print("Message:"+voice_line)
+        print("Emotion:"+voice_emotion)
         match voice_emotion:
             case "a":
                 current_voice = self.angry_voice
@@ -95,7 +97,6 @@ class SpeechOutput:
 
         if(current_voice == ""):
             raise ValueError("Voice was not selected, when trying to generate audio")
-
 
         wavs, sr = self.model.generate_voice_clone(
             # What the AI will be saying
